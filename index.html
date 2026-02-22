@@ -1,0 +1,1435 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#070816" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+  <!-- Social preview (set image/url when you host it) -->
+  <meta property="og:title" content="AD ASTRA · Kompendium" />
+  <meta property="og:description" content="Das magische Kompendium des Sternenreichs – Regeln, Befehle & Wissen für Reisende." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="pages/000_WillkommenInAd_Astra.png" />
+
+  <title>AD ASTRA · Kompendium</title>
+
+  <style>
+    :root{
+      --gold:#ffd889; /* warmer gold tone for better contrast */
+      --gold2:#ffe8af; /* light pastel gold used for gradients */
+      --paper:#fdf7e9; /* lighter paper color for improved legibility */
+      --shadow:0 40px 120px rgba(0,0,0,.65);
+      --bookDepth:58px; /* visual thickness */
+
+      /* FX tuning */
+      --fxIntensity: 1;   /* 0..1 */
+      --cursorSparkle: 1; /* 0..1 */
+    }
+
+    html,body{
+      margin:0;
+      height:100%;
+      overflow:hidden;
+      font-family:system-ui,Segoe UI,Roboto;
+      background:radial-gradient(1200px 700px at 50% 20%, #1b1a3a 0%, #070816 60%, #050510 100%);
+      color:white;
+    }
+
+    /* ---------- Background atmosphere ---------- */
+    .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+
+    .nebula{
+      position:absolute;
+      inset:-30%;
+      background:
+        radial-gradient(40% 35% at 30% 40%, rgba(135,225,255,.18), transparent 60%),
+        radial-gradient(45% 40% at 65% 55%, rgba(255,221,138,.14), transparent 62%),
+        radial-gradient(40% 40% at 55% 25%, rgba(255,120,255,.10), transparent 65%),
+        radial-gradient(55% 45% at 45% 75%, rgba(120,255,210,.08), transparent 70%);
+      filter: blur(18px) saturate(1.05);
+      mix-blend-mode: screen;
+      opacity:.9;
+      transform: translate3d(0,0,0);
+      animation: nebulaDrift 22s ease-in-out infinite alternate;
+    }
+    .nebula.n2{
+      inset:-40%;
+      opacity:.75;
+      filter: blur(26px) saturate(1.1);
+      animation-duration: 30s;
+      animation-direction: alternate-reverse;
+    }
+    @keyframes nebulaDrift{
+      from{transform:translate3d(-2%,1%,0) scale(1.02)}
+      to{transform:translate3d(2%,-2%,0) scale(1.06)}
+    }
+
+    .vignette{
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(80% 60% at 50% 42%, transparent 0%, rgba(0,0,0,.25) 60%, rgba(0,0,0,.62) 100%);
+      pointer-events:none;
+      opacity:1;
+    }
+
+    .stars{
+      position:absolute;inset:0;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.9) 50%, transparent 52%),
+        radial-gradient(1px 1px at 60% 70%, rgba(255,255,255,.7) 50%, transparent 52%),
+        radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,.8) 50%, transparent 52%),
+        radial-gradient(2px 2px at 30% 55%, rgba(255,221,138,.35) 40%, transparent 55%),
+        radial-gradient(2px 2px at 70% 35%, rgba(135,225,255,.28) 40%, transparent 55%);
+      animation: drift 40s linear infinite;
+      opacity:.45;
+    }
+
+    .sparkles{
+      position:absolute;
+      inset:-40%;
+      background:
+        radial-gradient(8px 8px at 18% 22%, rgba(255,221,138,.75), transparent 60%),
+        radial-gradient(6px 6px at 72% 18%, rgba(135,225,255,.65), transparent 60%),
+        radial-gradient(10px 10px at 55% 42%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(7px 7px at 86% 62%, rgba(255,120,255,.55), transparent 60%),
+        radial-gradient(6px 6px at 32% 78%, rgba(255,255,200,.65), transparent 60%),
+        radial-gradient(5px 5px at 48% 70%, rgba(135,225,255,.40), transparent 60%),
+        radial-gradient(4px 4px at 10% 55%, rgba(255,255,255,.38), transparent 60%),
+        radial-gradient(4px 4px at 90% 35%, rgba(255,221,138,.42), transparent 60%),
+        radial-gradient(3px 3px at 62% 86%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(3px 3px at 40% 10%, rgba(255,120,255,.30), transparent 60%);
+      filter:blur(.3px);
+      mix-blend-mode:screen;
+      opacity:1;
+      animation:twinkle 2.8s ease-in-out infinite alternate;
+    }
+
+    .sparkles2{
+      position:absolute;
+      inset:-60%;
+      background:
+        radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(2px 2px at 22% 42%, rgba(135,225,255,.50), transparent 60%),
+        radial-gradient(2px 2px at 34% 28%, rgba(255,221,138,.55), transparent 60%),
+        radial-gradient(2px 2px at 48% 16%, rgba(255,255,255,.45), transparent 60%),
+        radial-gradient(2px 2px at 58% 46%, rgba(255,120,255,.40), transparent 60%),
+        radial-gradient(2px 2px at 66% 24%, rgba(255,221,138,.45), transparent 60%),
+        radial-gradient(2px 2px at 78% 38%, rgba(135,225,255,.42), transparent 60%),
+        radial-gradient(2px 2px at 86% 22%, rgba(255,255,255,.42), transparent 60%),
+        radial-gradient(2px 2px at 18% 74%, rgba(255,221,138,.38), transparent 60%),
+        radial-gradient(2px 2px at 42% 82%, rgba(255,255,255,.35), transparent 60%),
+        radial-gradient(2px 2px at 62% 78%, rgba(135,225,255,.35), transparent 60%),
+        radial-gradient(2px 2px at 84% 74%, rgba(255,120,255,.30), transparent 60%);
+      filter:blur(.15px);
+      mix-blend-mode:screen;
+      opacity:.9;
+      animation:twinkle2 1.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle2{ 0%{opacity:.45; transform:translateY(0) scale(1)} 100%{opacity:1; transform:translateY(-18px) scale(1.02)} }
+    @keyframes twinkle{ 0%{opacity:.55; transform:translateY(0) scale(1)} 50%{opacity:1; transform:translateY(-14px) scale(1.02)} 100%{opacity:.65; transform:translateY(-6px) scale(1.01)} }
+    @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-60px)}}
+
+    /* ---------- FX Canvas + flash overlay ---------- */
+    #fxCanvas{
+      position:fixed;
+      inset:0;
+      z-index:1;
+      pointer-events:none;
+      width:100%;
+      height:100%;
+    }
+
+    #screenFlash{
+      position:fixed;
+      inset:0;
+      z-index:2;
+      pointer-events:none;
+      opacity:0;
+      background: radial-gradient(70% 60% at 55% 40%, rgba(255,255,255,.55), rgba(135,225,255,.18) 35%, transparent 70%);
+      mix-blend-mode:screen;
+      transition: opacity 260ms ease;
+    }
+    #screenFlash.on{ opacity: .75; transition: opacity 70ms ease; }
+
+    /* Cursor glow / sparkle anchor */
+    #cursorGlow{
+      position:fixed;
+      width:18px; height:18px;
+      border-radius:999px;
+      pointer-events:none;
+      z-index:3;
+      opacity:.0;
+      transform:translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(255,221,138,.85), rgba(135,225,255,.25) 45%, transparent 70%);
+      filter: blur(.4px);
+      mix-blend-mode: screen;
+      transition: opacity 120ms ease;
+    }
+    body.has-pointer #cursorGlow{ opacity:.9; }
+
+    /* ---------- Layout ---------- */
+    .wrap{ height:100%; display:grid; place-items:center; position:relative; z-index:4; }
+    .stage{ width:min(1100px,95vw); height:min(85vh,820px); perspective:2400px; display:grid; place-items:center; }
+
+    .bookframe{ position:relative; width:min(1000px, 100%); height:min(780px, 100%); transform-style:preserve-3d; display:grid; place-items:center; overflow:visible; }
+
+    /* less float = more mass; and only when idle (no flip)
+       IMPORTANT: keep a stable base transform so the book never "jumps" after flips */
+    .float{ width:100%; height:100%; display:grid; place-items:center; transform-style:preserve-3d;
+      transform: rotateX(9.2deg) rotateY(-5.3deg) translateY(-8px);
+      will-change: transform;
+    }
+    .float.idle{ animation:hover 5.5s ease-in-out infinite alternate; }
+    @keyframes hover{
+      from{transform:rotateX(9.0deg) rotateY(-5.0deg) translateY(-6px)}
+      to  {transform:rotateX(9.7deg) rotateY(-5.8deg) translateY(-12px)}
+    }
+
+    /* backplate depth */
+    .depth{
+      position:absolute;
+      inset:0;
+      border-radius:32px;
+      transform:translate(calc(var(--bookDepth) * 1.1), calc(var(--bookDepth) * .9)) translateZ(-20px);
+      background: linear-gradient(145deg, #0f0e1c 0%, #0a0a14 60%, #05050a 100%);
+      box-shadow:
+        0 40px 80px rgba(0,0,0,.75),
+        0 80px 160px rgba(0,0,0,.55),
+        inset 0 0 0 1px rgba(255,255,255,.05);
+      z-index:1;
+      pointer-events:none;
+    }
+
+    /* Stronger contact shadow so the book feels grounded */
+    .contactShadow{
+      position:absolute;
+      left:50%;
+      top:76%;
+      width:min(980px, 96%);
+      height:34%;
+      transform:translateX(-50%) translateZ(-60px);
+      background: radial-gradient(closest-side, rgba(0,0,0,.62), transparent 70%);
+      filter: blur(18px);
+      opacity:.95;
+      z-index:0;
+      pointer-events:none;
+    }
+    .contactShadow::after{
+      content:"";
+      position:absolute;
+      left:50%; top:44%;
+      width:72%; height:42%;
+      transform:translate(-50%,-50%);
+      background: radial-gradient(closest-side, rgba(0,0,0,.65), transparent 66%);
+      filter: blur(10px);
+      opacity:.95;
+    }
+
+    .aura{
+      position:absolute;
+      inset:-60px;
+      border-radius:60px;
+      background:
+        radial-gradient(60% 55% at 50% 40%, rgba(135,225,255,.35), transparent 60%),
+        radial-gradient(70% 60% at 55% 55%, rgba(255,221,138,.32), transparent 65%),
+        radial-gradient(40% 40% at 50% 80%, rgba(255,120,255,.18), transparent 70%);
+      filter:blur(18px);
+      opacity:1;
+      z-index:2;
+      pointer-events:none;
+      animation:auraPulse 5s ease-in-out infinite;
+      transform:translateZ(-40px);
+      mix-blend-mode:screen;
+    }
+    @keyframes auraPulse{ 0%,100%{opacity:.75; transform:translateZ(-20px) scale(1)} 50%{opacity:1; transform:translateZ(-20px) scale(1.03)} }
+
+    .book{
+      position:relative;
+      width:100%;
+      height:100%;
+      border-radius:28px;
+      box-shadow:
+        0 60px 170px rgba(0,0,0,.78),
+        0 24px 48px rgba(0,0,0,.62);
+      background:
+        radial-gradient(120% 90% at 50% 40%, rgba(255,255,255,.06), rgba(0,0,0,.42)),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.42));
+      overflow:hidden;
+      transform-style:preserve-3d;
+      will-change:transform;
+      z-index:5;
+    }
+
+    .book::before,
+    .book::after{
+      content:"";
+      position:absolute;
+      top:14px;
+      bottom:14px;
+      width:18px;
+      border-radius:18px;
+      opacity:.4;
+      pointer-events:none;
+      z-index:6;
+    }
+    .book::before{left:8px;background:linear-gradient(to right,rgba(255,255,255,.22),transparent);}
+    .book::after{right:8px;background:linear-gradient(to left,rgba(255,255,255,.22),transparent);}
+
+    .book .edge{
+      position:absolute;
+      left:24px;
+      right:calc(24px - (var(--bookDepth) * .35));
+      height:28px;
+      pointer-events:none;
+      z-index:1;
+      background:
+        repeating-linear-gradient(
+          to right,
+          rgba(0,0,0,.05) 0px,
+          rgba(0,0,0,.05) 3px,
+          rgba(255,255,255,.10) 3px,
+          rgba(255,255,255,.10) 6px
+        );
+      filter:brightness(1.05) contrast(1.05);
+      opacity:.78;
+      transform:translate(calc(var(--bookDepth) * .45), calc(var(--bookDepth) * .35)) translateZ(-6px);
+      border-radius:22px;
+      box-shadow:inset 0 -10px 18px rgba(0,0,0,.20);
+    }
+    .book .edge.top{top:-10px;}
+    .book .edge.bottom{bottom:calc(-14px - (var(--bookDepth) * .05)); box-shadow:inset 0 10px 18px rgba(0,0,0,.22)}
+
+    .book .stack{
+      position:absolute;
+      top:18px; bottom:22px;
+      width:30px;
+      border-radius:18px;
+      opacity:.78;
+      pointer-events:none;
+      z-index:1;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,.14) 0px,
+          rgba(255,255,255,.14) 2px,
+          rgba(0,0,0,.07) 2px,
+          rgba(0,0,0,.07) 4px
+        );
+      box-shadow:
+        inset 0 0 18px rgba(0,0,0,.22),
+        0 10px 18px rgba(0,0,0,.35);
+      transform:translate(calc(var(--bookDepth) * .55), calc(var(--bookDepth) * .38)) translateZ(-6px);
+    }
+    .book .stack.left{left:-16px}
+    .book .stack.right{right:calc(-20px - (var(--bookDepth) * .10))}
+
+    .page{
+      position:absolute;
+      top:22px;
+      bottom:22px;
+      width:calc(50% - 22px);
+      background:var(--paper);
+      box-sizing:border-box;
+      overflow:hidden;
+      will-change:transform;
+      transform:translateZ(2px);
+      z-index:5;
+      border-radius:18px;
+      box-shadow:
+        0 10px 26px rgba(0,0,0,.38),
+        inset 0 0 0 1px rgba(0,0,0,.10),
+        inset 0 -18px 28px rgba(0,0,0,.10);
+    }
+    .page.left{left:22px}
+    .page.right{right:22px}
+    .page img{ width:100%; height:100%; object-fit:cover; display:block; transform:translateZ(0); will-change:opacity,transform; backface-visibility:hidden; image-rendering:auto; }
+
+    .missing{ position:absolute; inset:0; display:none; place-items:center; padding:22px; text-align:center; color:#2a1b12; font-weight:700; line-height:1.35;
+      background:repeating-linear-gradient(45deg, rgba(0,0,0,.04), rgba(0,0,0,.04) 10px, rgba(0,0,0,.02) 10px, rgba(0,0,0,.02) 20px);
+      white-space:pre-line;
+    }
+    .page.show-missing .missing{display:grid;}
+    .page.show-missing img{display:none;}
+
+    /* PowerPoint-style flip (stretch/squash) */
+    .flip{
+      position:absolute;
+      top:22px;
+      bottom:22px;
+      right:22px;
+      width:calc(50% - 22px);
+      transform-origin:left center;
+      z-index:10;
+      opacity:0;
+      visibility:hidden;
+      will-change:transform,opacity;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:
+        0 10px 26px rgba(0,0,0,.30),
+        inset 0 0 0 1px rgba(0,0,0,.08);
+    }
+    .flip.active{opacity:1; visibility:visible;}
+    .flip.on-right{left:auto; right:22px; transform-origin:left center;}
+    .flip.on-left{left:22px; right:auto; transform-origin:right center;}
+    .flip .front,.flip .back{position:absolute;inset:0;border-radius:18px;overflow:hidden;}
+    .flip .front img,.flip .back img{width:100%;height:100%;object-fit:cover;display:block;}
+    .flip .front{opacity:1;}
+    .flip .back{opacity:0;}
+    .flip.showBack .front{opacity:0;}
+    .flip.showBack .back{opacity:1;}
+
+    .page.turning{ opacity:0; filter:none; transform:translateZ(-1px); pointer-events:none; }
+    body.single .book.is-flipping-next .page.right,
+    body.single .book.is-flipping-prev .page.right{ opacity:0; filter:none; transform:translateZ(-1px); pointer-events:none; }
+
+    .spine{
+      position:absolute;
+      left:50%;top:0;bottom:0;
+      width:28px;
+      transform:translateX(-50%) translateZ(12px);
+      background:
+        linear-gradient(to bottom,transparent,rgba(0,0,0,.55),transparent),
+        linear-gradient(to right, rgba(0,0,0,.55), rgba(255,255,255,.06), rgba(0,0,0,.55)),
+        radial-gradient(80% 60% at 50% 50%, rgba(255,221,138,.22), transparent 60%);
+      pointer-events:none;
+      z-index:9;
+      box-shadow:
+        0 0 46px rgba(255,221,138,.18),
+        inset 0 0 18px rgba(0,0,0,.45);
+      border-radius:18px;
+    }
+
+    .ribbon{ position:absolute; left:50%; top:100%; transform:translateX(-50%) translateY(18px) translateZ(18px); z-index:30; pointer-events:none;
+      filter: drop-shadow(0 18px 24px rgba(0,0,0,.6)) drop-shadow(0 0 22px rgba(255,221,138,.28));
+    }
+
+    /* Magical ribbon: bloom + shimmer + subtle motion */
+    .ribbon span{
+      /*
+       * The inner span of the ribbon contains the text.  Increase the font size and
+       * padding a bit so the label feels more substantial, and apply two
+       * animations: a gentle float (subtle up/down bob with a tiny rotation) and
+       * a shimmer that slides the internal stripes across the surface.  The
+       * shimmer is achieved by enlarging the background size and animating its
+       * position.  Because the gradient repeats horizontally, the movement
+       * creates a soft metallic gleam without requiring any additional
+       * elements.
+       */
+      animation: ribbonFloat 4s ease-in-out infinite, ribbonShimmer 6s linear infinite;
+      text-shadow: 0 0 10px rgba(255,221,138,.45), 0 0 22px rgba(135,225,255,.25);
+      display:inline-block;
+      padding:14px 30px;
+      border-radius:12px;
+      letter-spacing:.18em;
+      font-weight:900;
+      font-size:16px;
+      color:#1b1208;
+      background:
+        linear-gradient(180deg, rgba(255,221,138,.95), rgba(230,192,111,.95)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 6px, rgba(0,0,0,.05) 6px 12px);
+      border:1px solid rgba(255,255,255,.22);
+      box-shadow:inset 0 2px 0 rgba(255,255,255,.18), inset 0 -10px 18px rgba(0,0,0,.18);
+      position:relative;
+      background-size: 200% 100%;
+      background-position: 0% 0%;
+    }
+    .ribbon span::before,
+    .ribbon span::after{
+      content:"";
+      position:absolute;
+      top:50%;
+      width:54px;
+      height:26px;
+      transform:translateY(-50%);
+      background:
+        linear-gradient(180deg, rgba(255,221,138,.95), rgba(230,192,111,.95)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.08) 0 6px, rgba(0,0,0,.05) 6px 12px);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 2px 0 rgba(255,255,255,.14), inset 0 -10px 18px rgba(0,0,0,.18);
+      background-size:200% 100%;
+      animation:ribbonShimmer 6s linear infinite;
+    }
+    .ribbon span::before{left:-48px; border-right:none; border-radius:10px 0 0 10px; clip-path:polygon(0 0,100% 0,75% 50%,100% 100%,0 100%,18% 50%);}
+    .ribbon span::after{right:-48px; border-left:none; border-radius:0 10px 10px 0; clip-path:polygon(0 0,100% 0,82% 50%,100% 100%,0 100%,30% 50%);}
+
+    .ui{ position:absolute; z-index:6; top:20px; left:50%; transform:translateX(-50%); display:flex; gap:16px; user-select:none; }
+    /*
+     * Style the navigation buttons to better match the mystical AD ASTRA
+     * aesthetic.  Instead of small dark rectangles, they are now round
+     * golden medallions with a subtle gradient and drop shadow.  The
+     * arrows are larger to improve legibility and the buttons use flexbox
+     * for perfect centering of their contents.  When disabled, the
+     * opacity is reduced to clearly indicate that navigation is not
+     * possible.
+     */
+    button{ display:flex; align-items:center; justify-content:center;
+      width:48px; height:48px;
+      background: linear-gradient(180deg, rgba(255,221,138,.88), rgba(230,192,111,.88));
+      border:1px solid rgba(255,255,255,.25);
+      color:#1b1208;
+      font-size:22px;
+      padding:0;
+      border-radius:50%;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,.45), inset 0 2px 4px rgba(255,255,255,.15);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover:not(:disabled){ transform:translateY(-2px); box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 2px 4px rgba(255,255,255,.15); }
+    button:active:not(:disabled){ transform:translateY(0); }
+    button:disabled{opacity:.35;cursor:not-allowed}
+
+    .pageinfo{display:none;}
+
+    @media (max-width:700px){
+      .pageinfo{display:block; text-align:center; font-weight:800; letter-spacing:.06em; opacity:.9; text-shadow:0 6px 18px rgba(0,0,0,.7);}
+    }
+
+
+    @media(max-width:700px){
+      body.single .page.left{display:none}
+      
+    /* ---------- Mobile polish ---------- */
+    @media (max-width:700px){
+      html,body{ overscroll-behavior:none; touch-action:pan-y; }
+      .stage{
+        width:100vw;
+        height:100svh; /* stable on mobile */
+        perspective:1800px;
+      }
+      .bookframe{
+        width:100vw;
+        height:100svh;
+      }
+      /* Keep the book readable and centered */
+      .book{
+        border-radius:22px;
+      }
+      /* Bigger tap targets */
+      .ui{
+        bottom: max(18px, env(safe-area-inset-bottom));
+        right: max(18px, env(safe-area-inset-right));
+        left: max(18px, env(safe-area-inset-left));
+        gap:14px;
+        justify-content:space-between;
+      }
+      .ui button{
+        width:58px;
+        height:58px;
+        font-size:24px;
+        border-radius:18px;
+      }
+
+      /* Reduce heavy FX on mobile a bit (still magical) */
+      :root{
+        --fxIntensity: .65;
+        --cursorSparkle: 0;
+      }
+      #cursorGlow{ display:none; }
+    }
+
+    /* Landscape phones: keep margins tighter */
+    @media (max-width:900px) and (max-height:520px){
+      .stage{ perspective:1600px; }
+      .ui button{ width:54px; height:54px; }
+    }
+body.single .page.right{width:100%;left:0;right:auto}
+      body.single .flip{width:100%}
+      body.single .spine{display:none}
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .float{animation:none !important;}
+      .stars,.sparkles,.sparkles2,.nebula{animation:none !important;}
+      .aura{animation:none !important;}
+      #cursorGlow{display:none;}
+    }
+
+    /*
+     * Animations for the decorative ribbon.  Without these keyframes the
+     * `.ribbon span` element and its pseudo-elements remain static.  The
+     * `ribbonFloat` keyframes produce a subtle bobbing motion and slight
+     * rotation to give the impression of a light fabric fluttering in the
+     * breeze.  The `ribbonShimmer` keyframes animate the horizontal
+     * position of the background stripes across the ribbon, creating a
+     * shimmering metallic effect.  Both animations are looped
+     * indefinitely and combined on the main span via the `animation`
+     * property defined above.
+     */
+    @keyframes ribbonFloat {
+      0%   { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-2px) rotate(-1.5deg); }
+      50%  { transform: translateY(-4px) rotate(1.5deg); }
+      75%  { transform: translateY(-2px) rotate(-0.5deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes ribbonShimmer {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg">
+    <div class="nebula"></div>
+    <div class="nebula n2"></div>
+    <div class="stars"></div>
+    <div class="sparkles"></div>
+    <div class="sparkles2"></div>
+    <div class="vignette"></div>
+  </div>
+
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <div id="screenFlash" aria-hidden="true"></div>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="stage">
+      <div class="float idle" id="float">
+        <div class="bookframe">
+          <div class="contactShadow" aria-hidden="true"></div>
+          <div class="depth" aria-hidden="true"></div>
+          <div class="aura" aria-hidden="true"></div>
+
+          <div class="book" id="book">
+            <div class="page left" id="leftPage"><img id="leftImg" alt=""><div class="missing" id="leftMissing"></div></div>
+            <div class="page right" id="rightPage"><img id="rightImg" alt=""><div class="missing" id="rightMissing"></div></div>
+
+            <div class="edge top" aria-hidden="true"></div>
+            <div class="edge bottom" aria-hidden="true"></div>
+            <div class="stack left" aria-hidden="true"></div>
+            <div class="stack right" aria-hidden="true"></div>
+
+            <div class="flip" id="flip">
+              <div class="front"><img id="flipFront" alt=""></div>
+              <div class="back"><img id="flipBack" alt=""></div>
+            </div>
+
+            <div class="spine"></div>
+            <div class="pageinfo" id="info"></div>
+          </div>
+
+          <div class="ribbon" aria-hidden="true"><span>AD_ASTRA</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ui">
+    <button id="prev" aria-label="Vorherige Seite">◀</button>
+    <div class="pageinfo" id="pageinfoMobile" aria-hidden="true"></div>
+    <button id="next" aria-label="Nächste Seite">▶</button>
+  </div>
+
+  <script>
+  'use strict';
+
+  /* =========================
+     Pages / Book logic (unchanged)
+     ========================= */
+  const pages=[
+    "000_WillkommenInAd_Astra.png",
+    "001_WortAnDieReisenden.png",
+    "002_StimmeDesReiches_InfoMSGBefehle.png",
+    "003_EinZuhauseImSternenreich_Homebefehle.png",
+    "004_ReiseDurchZeitUndRaum_TPBefehle.png",
+    "005_HandelUndReichtum_HandelBefehle.png",
+    "006_Marktplatz_Shopbefehle.png",
+    "007_GrundstückeUndSiedlungen_PlotBefehle.png",
+    "008_ZüchtenUndBrüten_ZuchtBefehle.png",
+    "009_GesetzeVonAd_Astra.png"
+  ];
+
+  function src(i){ return `pages/${encodeURIComponent(pages[i-1])}`; }
+  const TOTAL = pages.length;
+
+  let page = 1;
+  let busy = false;
+
+  const book = document.getElementById('book');
+  const leftPageEl = document.getElementById('leftPage');
+  const rightPageEl = document.getElementById('rightPage');
+  const leftMissing = document.getElementById('leftMissing');
+  const rightMissing = document.getElementById('rightMissing');
+
+  const leftImg = document.getElementById('leftImg');
+  const rightImg = document.getElementById('rightImg');
+  const flip = document.getElementById('flip');
+  const flipFront = document.getElementById('flipFront');
+  const flipBack  = document.getElementById('flipBack');
+
+  const info = document.getElementById('info');
+  const pageinfoMobile = document.getElementById('pageinfoMobile');
+  const btnPrev = document.getElementById('prev');
+  const btnNext = document.getElementById('next');
+
+  function applyMode(){ document.body.classList.toggle('single', window.innerWidth < 700); }
+  function clamp(p){ return Math.max(1, Math.min(TOTAL, p)); }
+  function leftPageForDouble(p){ return (p % 2 === 0) ? (p - 1) : p; }
+  function setButtons(){ btnPrev.disabled = busy || page <= 1; btnNext.disabled = busy || page >= TOTAL; }
+
+  const imgCache = new Map();
+
+  async function toObjectUrl(url){
+    if (location.protocol === 'file:') return url;
+    const resp = await fetch(url, { cache: 'force-cache' });
+    if (!resp.ok) throw new Error('Missing: ' + url);
+    const blob = await resp.blob();
+    return URL.createObjectURL(blob);
+  }
+
+  function preload(url){
+    if (!url) return Promise.resolve('');
+    const hit = imgCache.get(url);
+    if (hit?.promise) return hit.promise;
+
+    const entry = { promise: null, objectUrl: null };
+    entry.promise = (async () => {
+      const obj = await toObjectUrl(url);
+      entry.objectUrl = obj;
+      return obj;
+    })().catch(err => { imgCache.delete(url); throw err; });
+
+    imgCache.set(url, entry);
+    return entry.promise;
+  }
+
+  async function ensureLoaded(url){
+    if (!url) return;
+    const objUrl = await preload(url);
+    await new Promise((resolve) => {
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => resolve();
+      im.onerror = () => resolve();
+      im.src = objUrl;
+      if (im.decode) im.decode().then(resolve).catch(resolve);
+    });
+  }
+
+  const loadToken = { left: 0, right: 0, flipFront: 0, flipBack: 0 };
+
+  function setMissing(which, url){
+    const pageEl = which === 'left' ? leftPageEl : rightPageEl;
+    const missEl = which === 'left' ? leftMissing : rightMissing;
+    pageEl.classList.add('show-missing');
+    missEl.textContent = `⚠ Bild nicht gefunden\n${url}\n\nPrüfe: Ordnerstruktur\nKompendium/index.html\nKompendium/pages/${pages[0]} ...`;
+  }
+
+  function clearMissing(which){
+    const pageEl = which === 'left' ? leftPageEl : rightPageEl;
+    const missEl = which === 'left' ? leftMissing : rightMissing;
+    pageEl.classList.remove('show-missing');
+    missEl.textContent = '';
+  }
+
+  function setPageImage(which, url){
+    const imgEl  = which === 'left' ? leftImg : rightImg;
+    const tokenKey = which;
+    loadToken[tokenKey]++;
+    const t = loadToken[tokenKey];
+
+    clearMissing(which);
+
+    if (!url){ imgEl.removeAttribute('src'); return; }
+
+    imgEl.decoding = 'async';
+    preload(url).then(objUrl => {
+      if (loadToken[tokenKey] !== t) return;
+      imgEl.src = objUrl;
+    }).catch(() => {
+      if (loadToken[tokenKey] !== t) return;
+      imgEl.removeAttribute('src');
+      setMissing(which, url);
+    });
+  }
+
+  function setFlipImage(which, url){
+    const imgEl = which === 'flipFront' ? flipFront : flipBack;
+    loadToken[which]++;
+    const t = loadToken[which];
+
+    if (!url){ imgEl.removeAttribute('src'); return Promise.resolve(); }
+
+    imgEl.decoding = 'async';
+    return preload(url).then(objUrl => {
+      if (loadToken[which] !== t) return;
+      imgEl.src = objUrl;
+    });
+  }
+
+  function render(){
+    applyMode();
+
+    if (document.body.classList.contains('single')){
+      page = clamp(page);
+      setPageImage('left','');
+      setPageImage('right', src(page));
+      info.textContent = `Seite ${page}`;
+            if (pageinfoMobile) pageinfoMobile.textContent = info.textContent;
+prefetchAround(page);
+    } else {
+      const l = leftPageForDouble(clamp(page));
+      page = l;
+      setPageImage('left', src(l));
+      setPageImage('right', (l + 1 <= TOTAL) ? src(l + 1) : '');
+      info.textContent = `Seite ${l}-${(l + 1 <= TOTAL) ? (l + 1) : '-'}`;
+            if (pageinfoMobile) pageinfoMobile.textContent = info.textContent;
+prefetchAround(l);
+      prefetchAround(l + 1);
+    }
+
+    setButtons();
+  }
+
+  function clearFlip(){
+    flip.classList.remove('active','on-left','on-right','showBack','turnNext','turnPrev','prev','prevInit');
+    flip.style.transform = '';
+    setFlipImage('flipFront','');
+    setFlipImage('flipBack','');
+  }
+
+  async function next(){
+    if (busy) return;
+    // Capture the current computed transform of the floating book container.  This
+    // ensures we can restore the precise orientation (including any parallax
+    // tilt) after the page-turn animation completes.  Without doing this, the
+    // book can "jump" or drift when classes toggle during flipping.
+    const _originalTransform = window.getComputedStyle(floatEl).transform;
+    const single = document.body.classList.contains('single');
+
+    if (single){ if (page + 1 > TOTAL) return; }
+    else { const left = leftPageForDouble(page); if (left + 2 > TOTAL) return; }
+
+    busy = true;
+    setButtons();
+    setIdle(false);
+    fxBurstAtSpine('next');
+
+    try{
+      if (single){
+        const from = page;
+        const to = clamp(page + 1);
+        const frontUrl = src(from);
+        const backUrl  = src(to);
+
+        await Promise.allSettled([ ensureLoaded(backUrl), ensureLoaded(frontUrl) ]);
+        setPageImage('left','');
+        setPageImage('right', backUrl);
+
+        await Promise.allSettled([ setFlipImage('flipFront', frontUrl), setFlipImage('flipBack', backUrl) ]);
+
+        book.classList.add('is-flipping-next');
+        flip.classList.add('active','on-right');
+        flip.classList.remove('on-left','showBack');
+        flip.style.transform = 'scaleX(1)';
+
+        const D = 520;
+        await flip.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        flip.classList.add('showBack');
+        flip.style.transform = 'scaleX(0.02)';
+
+        await flip.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        page = to;
+        render();
+        book.classList.remove('is-flipping-next');
+        clearFlip();
+
+      } else {
+        const left = leftPageForDouble(page);
+        const right = left + 1;
+        const newLeft = clamp(left + 2);
+        const newRight = (newLeft + 1 <= TOTAL) ? (newLeft + 1) : 0;
+
+        const underLeftUrl = src(left);
+        const underRightUrl = newRight ? src(newRight) : '';
+        const frontUrl = src(right);
+        const backUrl  = src(newLeft);
+
+        await Promise.allSettled([
+          ensureLoaded(underLeftUrl),
+          ensureLoaded(underRightUrl),
+          ensureLoaded(frontUrl),
+          ensureLoaded(backUrl)
+        ]);
+
+        setPageImage('left', underLeftUrl);
+        setPageImage('right', underRightUrl);
+
+        await Promise.allSettled([
+          setFlipImage('flipFront', frontUrl),
+          setFlipImage('flipBack', backUrl)
+        ]);
+
+        book.classList.add('is-flipping-next');
+        flip.classList.add('active','on-right');
+        flip.classList.remove('on-left','showBack');
+        flip.style.transform = 'scaleX(1)';
+
+        const D = 520;
+        await flip.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        flip.classList.add('showBack');
+        flip.classList.remove('on-right');
+        flip.classList.add('on-left');
+        flip.style.transform = 'scaleX(0.02)';
+
+        await flip.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        page = newLeft;
+        render();
+        book.classList.remove('is-flipping-next');
+        clearFlip();
+      }
+    } finally {
+      // Restore the transform captured at the beginning.  Use
+      // requestAnimationFrame to ensure the DOM has applied the final flip
+      // styles before recalculating the parallax tilt.  This eliminates the
+      // positional "glitch" after flipping.
+      floatEl.style.transform = _originalTransform;
+      requestAnimationFrame(() => updateParallax());
+      busy = false;
+      setButtons();
+      setIdle(true);
+    }
+  }
+
+  async function prev(){
+    if (busy) return;
+    // Capture the current computed transform of the floating book container
+    // before initiating a page turn.  This allows us to restore the exact
+    // orientation after the animation finishes and avoid any jump.
+    const _originalTransform = window.getComputedStyle(floatEl).transform;
+    const single = document.body.classList.contains('single');
+
+    if (single){ if (page - 1 < 1) return; }
+    else { const left = leftPageForDouble(page); if (left - 2 < 1) return; }
+
+    busy = true;
+    setButtons();
+    setIdle(false);
+    fxBurstAtSpine('prev');
+
+    try{
+      if (single){
+        const from = page;
+        const to = clamp(page - 1);
+        const frontUrl = src(from);
+        const backUrl  = src(to);
+
+        await Promise.allSettled([ ensureLoaded(backUrl), ensureLoaded(frontUrl) ]);
+        setPageImage('left','');
+        setPageImage('right', backUrl);
+
+        await Promise.allSettled([ setFlipImage('flipFront', frontUrl), setFlipImage('flipBack', backUrl) ]);
+
+        book.classList.add('is-flipping-prev');
+        flip.classList.add('active','on-left');
+        flip.classList.remove('on-right','showBack');
+        flip.style.transform = 'scaleX(1)';
+
+        const D = 520;
+        await flip.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        flip.classList.add('showBack');
+        flip.classList.remove('on-left');
+        flip.classList.add('on-right');
+        flip.style.transform = 'scaleX(0.02)';
+
+        await flip.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        page = to;
+        render();
+        book.classList.remove('is-flipping-prev');
+        clearFlip();
+
+      } else {
+        const left = leftPageForDouble(page);
+        const right = left + 1;
+        const newLeft = clamp(left - 2);
+        const newRight = (newLeft + 1 <= TOTAL) ? (newLeft + 1) : 0;
+
+        const underLeftUrl = src(newLeft);
+        const underRightUrl = src(right);
+        const frontUrl = src(left);
+        const backUrl  = newRight ? src(newRight) : '';
+
+        await Promise.allSettled([
+          ensureLoaded(underLeftUrl),
+          ensureLoaded(underRightUrl),
+          ensureLoaded(frontUrl),
+          ensureLoaded(backUrl)
+        ]);
+
+        setPageImage('left', underLeftUrl);
+        setPageImage('right', underRightUrl);
+
+        await Promise.allSettled([
+          setFlipImage('flipFront', frontUrl),
+          setFlipImage('flipBack', backUrl)
+        ]);
+
+        book.classList.add('is-flipping-prev');
+        flip.classList.add('active','on-left');
+        flip.classList.remove('on-right','showBack');
+        flip.style.transform = 'scaleX(1)';
+
+        const D = 520;
+        await flip.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0.02)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        flip.classList.add('showBack');
+        flip.classList.remove('on-left');
+        flip.classList.add('on-right');
+        flip.style.transform = 'scaleX(0.02)';
+
+        await flip.animate([{ transform: 'scaleX(0.02)' }, { transform: 'scaleX(1)' }],
+          { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' }).finished;
+
+        page = newLeft;
+        render();
+        book.classList.remove('is-flipping-prev');
+        clearFlip();
+      }
+    } finally {
+      // Restore the saved transform and reapply parallax tilt on the next
+      // animation frame to ensure a seamless return to the prior orientation.
+      floatEl.style.transform = _originalTransform;
+      requestAnimationFrame(() => updateParallax());
+      busy = false;
+      setButtons();
+      setIdle(true);
+    }
+  }
+
+  btnNext.addEventListener('click', next);
+  btnPrev.addEventListener('click', prev);
+
+  const _ric = window.requestIdleCallback || ((fn) => setTimeout(() => fn({timeRemaining: () => 0}), 120));
+  function prefetchAround(p){
+    const single = document.body.classList.contains('single');
+    const candidates = single ? [p-1,p+1,p+2] : [p-2,p-1,p+2,p+3];
+    _ric(() => {
+      for (const n of candidates){ if (n >= 1 && n <= TOTAL) preload(src(n)); }
+    });
+  }
+
+  const RESIZE_DEBOUNCE_MS = 150;
+  let resizeTimer = null;
+  function scheduleRender(){
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { resizeTimer = null; render(); }, RESIZE_DEBOUNCE_MS);
+  }
+  window.addEventListener('resize', scheduleRender);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') next();
+    
+
+  /* =========================
+     Mobile swipe (touch)
+     ========================= */
+  (function(){
+    const isCoarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (!isCoarse) return;
+
+    // Disable pointer-based effects on touch devices
+    try{ document.body.classList.remove('has-pointer'); }catch(e){}
+
+    let sx=0, sy=0, st=0;
+    const THRESH = 42;      // px
+    const MAX_Y = 90;       // ignore if vertical swipe
+    const MAX_T = 650;      // ms
+
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      sx = t.clientX; sy = t.clientY; st = performance.now();
+    }, { passive:true });
+
+    window.addEventListener('touchend', (e) => {
+      const dt = performance.now() - st;
+      if (dt > MAX_T) return;
+      const t = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+      if (!t) return;
+
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      if (Math.abs(dy) > MAX_Y) return;
+
+      if (dx <= -THRESH) next();
+      else if (dx >= THRESH) prev();
+    }, { passive:true });
+  })();
+
+if (e.key === 'ArrowLeft') prev();
+  });
+
+  window.addEventListener('beforeunload', () => {
+    for (const v of imgCache.values()){
+      if (v?.objectUrl && typeof v.objectUrl === 'string' && v.objectUrl.startsWith('blob:')) URL.revokeObjectURL(v.objectUrl);
+    }
+    imgCache.clear();
+  });
+
+  render();
+
+  /* =========================
+     Magic FX Layer (Canvas)
+     ========================= */
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d', { alpha:true });
+  const flashEl = document.getElementById('screenFlash');
+  const cursorGlow = document.getElementById('cursorGlow');
+  const floatEl = document.getElementById('float');
+
+  let W=0,H=0,DPR=1;
+  function resizeFx(){
+    DPR = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    W = Math.floor(window.innerWidth);
+    H = Math.floor(window.innerHeight);
+    fxCanvas.width = Math.floor(W * DPR);
+    fxCanvas.height = Math.floor(H * DPR);
+    fxCanvas.style.width = W + 'px';
+    fxCanvas.style.height = H + 'px';
+    fxCtx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  window.addEventListener('resize', resizeFx);
+  resizeFx();
+
+  // Pointer tracking
+  let pointerX = W*0.5, pointerY = H*0.45;
+  let hasPointer = false;
+  function onPointerMove(e){
+    hasPointer = true;
+    document.body.classList.add('has-pointer');
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    cursorGlow.style.left = pointerX + 'px';
+    cursorGlow.style.top  = pointerY + 'px';
+    spawnCursorSparkles(pointerX, pointerY);
+  }
+  window.addEventListener('pointermove', onPointerMove, { passive:true });
+
+  // Tiny parallax tilt (very subtle)
+  let tiltX=0, tiltY=0;
+  function updateParallax(){
+    if (!hasPointer || prefersReducedMotion) return;
+    const nx = (pointerX / W) * 2 - 1;
+    const ny = (pointerY / H) * 2 - 1;
+    // very small angles
+    tiltX = (-ny) * 1.2;
+    tiltY = (nx) * 1.6;
+    // apply to bookframe via the float element (does not affect flip logic)
+    floatEl.style.transform = `rotateX(${9.2 + tiltX}deg) rotateY(${-5.3 + tiltY}deg) translateY(-8px)`;
+  }
+
+  // Idle hover toggling (disable while flipping)
+  function setIdle(isIdle){
+    if (prefersReducedMotion) return;
+    // Only toggle the idle animation; do NOT clear transforms (prevents post-flip "jump")
+    floatEl.classList.toggle('idle', !!isIdle);
+  }
+
+  // Particle system
+  const particles = [];
+  const bolts = [];
+
+  function rand(a,b){ return a + Math.random()*(b-a); }
+  function pick(arr){ return arr[(Math.random()*arr.length)|0]; }
+
+  const palette = [
+    'rgba(255,221,138,',
+    'rgba(135,225,255,',
+    'rgba(255,255,255,',
+    'rgba(255,120,255,',
+    'rgba(120,255,210,'
+  ];
+
+  function addParticle(x,y,vx,vy,size,life,alpha,colorPrefix){
+    particles.push({x,y,vx,vy,size,life,ttl:life,a:alpha,c:colorPrefix,spin:rand(-2,2),wob:rand(0.6,1.4)});
+  }
+
+  // Ambient sparkles across scene
+  let ambientBudget = 0;
+  function spawnAmbient(dt){
+    const intensity = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fxIntensity')) || 1;
+    if (prefersReducedMotion) return;
+    ambientBudget += dt * 0.08 * intensity; // particles per ms
+    const maxPerFrame = 14;
+    let n = Math.min(maxPerFrame, Math.floor(ambientBudget));
+    ambientBudget -= n;
+
+    while(n-- > 0){
+      const x = rand(0,W);
+      const y = rand(0,H);
+      const vx = rand(-0.02,0.02);
+      const vy = rand(-0.08,-0.02);
+      const size = rand(0.8,2.2);
+      const life = rand(900,2200);
+      const a = rand(0.15,0.55);
+      addParticle(x,y,vx,vy,size,life,a,pick(palette));
+    }
+  }
+
+  // Cursor sparkles
+  function spawnCursorSparkles(x,y){
+    const allow = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cursorSparkle')) || 1) > 0.05;
+    if (!allow || prefersReducedMotion) return;
+
+    // Throttle: only spawn if enough time elapsed
+    const now = performance.now();
+    if (spawnCursorSparkles._t && now - spawnCursorSparkles._t < 16) return;
+    spawnCursorSparkles._t = now;
+
+    const count = 3 + ((Math.random()*3)|0);
+    for (let i=0;i<count;i++){
+      const ang = rand(0, Math.PI*2);
+      const spd = rand(0.08, 0.35);
+      const vx = Math.cos(ang) * spd;
+      const vy = Math.sin(ang) * spd;
+      const size = rand(1.0, 2.8);
+      const life = rand(240, 520);
+      const a = rand(0.45, 0.95);
+      addParticle(x + rand(-2,2), y + rand(-2,2), vx, vy, size, life, a, pick(palette));
+    }
+  }
+
+  // Flip burst near the spine (called from next/prev)
+  function fxBurstAtSpine(dir){
+    if (prefersReducedMotion) return;
+    const rect = book.getBoundingClientRect();
+    const gx = rect.left + rect.width * 0.5;
+    const gy = rect.top + rect.height * 0.52;
+
+    // Dust burst
+    const count = 28;
+    for (let i=0;i<count;i++){
+      const ang = rand(-Math.PI/2, Math.PI/2) + (dir==='prev' ? Math.PI : 0);
+      const spd = rand(0.08, 0.55);
+      const vx = Math.cos(ang)*spd;
+      const vy = Math.sin(ang)*spd*0.6 - rand(0.04,0.18);
+      const size = rand(1.2, 3.2);
+      const life = rand(420, 980);
+      const a = rand(0.28, 0.75);
+      addParticle(gx + rand(-10,10), gy + rand(-18,18), vx, vy, size, life, a, pick(palette));
+    }
+
+    // Subtle glint line as a bolt-like shimmer
+    if (Math.random() < 0.35){
+      spawnLightning(rect, dir);
+    }
+  }
+
+  function spawnLightning(bookRect, dir){
+    if (prefersReducedMotion) return;
+    const x0 = bookRect.left + bookRect.width * (dir==='prev' ? 0.32 : 0.68);
+    const y0 = bookRect.top + bookRect.height * 0.18;
+    const x1 = bookRect.left + bookRect.width * (dir==='prev' ? 0.62 : 0.38);
+    const y1 = bookRect.top + bookRect.height * 0.82;
+
+    const points = [];
+    const steps = 10;
+    for (let i=0;i<=steps;i++){
+      const t = i/steps;
+      const x = x0 + (x1-x0)*t + rand(-16,16);
+      const y = y0 + (y1-y0)*t + rand(-10,10);
+      points.push({x,y});
+    }
+    // Increase the width and opacity of lightning bolts to make them more
+    // visible around the ribbon and during flips.  Wider strokes and
+    // brighter alphas emphasize the magical crackle.
+    bolts.push({points, life:160, ttl:160, w:rand(2.0,4.0), a:rand(0.75,1.0)});
+
+    // Screen flash
+    flashEl.classList.add('on');
+    setTimeout(() => flashEl.classList.remove('on'), 90);
+  }
+
+  function drawParticle(p){
+    const t = p.life / p.ttl;
+    const fade = Math.max(0, Math.min(1, t));
+    const alpha = p.a * (fade<0.25 ? fade/0.25 : (fade>0.85 ? (1-(fade-0.85)/0.15) : 1));
+
+    // Soft glow
+    const r = p.size;
+    fxCtx.beginPath();
+    fxCtx.fillStyle = `${p.c}${alpha})`;
+    fxCtx.arc(p.x, p.y, r, 0, Math.PI*2);
+    fxCtx.fill();
+
+    // Spark cross
+    if (r > 1.2){
+      fxCtx.save();
+      fxCtx.translate(p.x, p.y);
+      fxCtx.rotate(p.spin + (1-fade)*1.8);
+      fxCtx.strokeStyle = `${p.c}${alpha*0.85})`;
+      fxCtx.lineWidth = 1;
+      fxCtx.beginPath();
+      fxCtx.moveTo(-r*1.6, 0);
+      fxCtx.lineTo(r*1.6, 0);
+      fxCtx.moveTo(0, -r*1.6);
+      fxCtx.lineTo(0, r*1.6);
+      fxCtx.stroke();
+      fxCtx.restore();
+    }
+  }
+
+  function drawBolt(b){
+    const fade = b.life / b.ttl;
+    const alpha = b.a * fade;
+    fxCtx.save();
+    fxCtx.lineWidth = b.w;
+    fxCtx.strokeStyle = `rgba(210,245,255,${alpha})`;
+    fxCtx.shadowBlur = 14;
+    fxCtx.shadowColor = `rgba(135,225,255,${alpha})`;
+    fxCtx.beginPath();
+    const p0 = b.points[0];
+    fxCtx.moveTo(p0.x, p0.y);
+    for (let i=1;i<b.points.length;i++) fxCtx.lineTo(b.points[i].x, b.points[i].y);
+    fxCtx.stroke();
+    fxCtx.restore();
+  }
+
+  let lastT = performance.now();
+  function tick(now){
+    const dt = Math.min(34, now - lastT);
+    lastT = now;
+
+    fxCtx.clearRect(0,0,W,H);
+
+    if (!prefersReducedMotion){
+      spawnAmbient(dt);
+      updateParallax();
+    }
+
+    // Update + draw particles
+    for (let i=particles.length-1;i>=0;i--){
+      const p = particles[i];
+      p.life -= dt;
+      if (p.life <= 0){ particles.splice(i,1); continue; }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      // slow drift + wobble
+      p.vx += Math.sin(now*0.001*p.wob) * 0.00002;
+      p.vy += Math.cos(now*0.001*p.wob) * 0.00002;
+      drawParticle(p);
+    }
+
+    // Lightning bolts
+    for (let i=bolts.length-1;i>=0;i--){
+      const b = bolts[i];
+           b.life -= dt;
+
+      if (b.life <= 0){
+        bolts.splice(i,1);
+        continue;
+      }
+
+      drawBolt(b);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+
+
+  /* =========================
+     Ribbon Edge Zaps (magische Scherpe)
+     ========================= */
+
+  const ribbonSpan = document.querySelector('.ribbon span');
+
+  function fxRibbonZaps(){
+    if (prefersReducedMotion || !ribbonSpan) return;
+
+    const r = ribbonSpan.getBoundingClientRect();
+    const edgeTop = Math.random() < 0.5;
+
+    const x = r.left + (Math.random() < 0.5 ? 0 : r.width) + rand(-6,6);
+    const y = edgeTop
+      ? (r.top + rand(-2,6))
+      : (r.bottom + rand(-6,2));
+
+    // Spawn significantly more particles so the spark effect is clearly visible.
+    const count = 20 + ((Math.random()*20)|0);
+
+    for (let i=0;i<count;i++){
+      const ang = rand(-Math.PI/2, Math.PI/2) + (Math.random()<0.5 ? 0 : Math.PI);
+      // Increase the speed, size and opacity of each spark to make the
+      // ribbon's magic zaps stand out.  This produces brighter, longer
+      // streaks with a more energetic feel.
+      const spd = rand(0.12, 0.65);
+      addParticle(
+        x,
+        y,
+        Math.cos(ang)*spd,
+        Math.sin(ang)*spd*0.5 - rand(0.06,0.16),
+        rand(1.5,4.2),
+        rand(260,640),
+        rand(0.55,1.0),
+        pick(palette)
+      );
+    }
+
+    // Erzeuge stets mindestens einen Mini-Blitz entlang der Scherpe.
+    // Mehrere Blitze pro Aufruf verstärken den Eindruck eines magischen
+    // Krampfens.  Jeder Blitz erhält zufällig eine Richtung.
+    {
+      const fakeRect = {
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height
+      };
+      // Spawn two bolts to ensure visibility
+      spawnLightning(fakeRect, Math.random()<0.5 ? 'next' : 'prev');
+      spawnLightning(fakeRect, Math.random()<0.5 ? 'next' : 'prev');
+    }
+  }
+
+
+  /* =========================
+     Ambient Lightning Intervals
+     ========================= */
+
+  if (!prefersReducedMotion){
+
+    // gelegentliche entfernte Blitze
+    setInterval(() => {
+      if (busy) return;
+      if (Math.random() < 0.22){
+        const rect = book.getBoundingClientRect();
+        spawnLightning(rect, Math.random()<0.5 ? 'next' : 'prev');
+      }
+    }, 2600);
+
+    // Ribbon Zaps
+    // Call fxRibbonZaps on a slightly faster cadence and remove
+    // the random gating so that sparkles and lightning appear more
+    // consistently around the ribbon.
+    setInterval(() => {
+      fxRibbonZaps();
+    }, 700);
+  }
+
+  </script>
+</body>
+</html>
